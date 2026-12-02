@@ -52,7 +52,7 @@ const TrustHistoryChart: React.FC<{ points: ChartPoint[]; threshold: number }> =
   const thresholdY = yAt(threshold);
 
   return (
-    <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+    <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800">
       <div className="flex items-center justify-between mb-2">
         <span className="text-xs font-mono uppercase text-slate-400">Score trajectory</span>
         <span className="text-[11px] font-mono text-slate-500">
@@ -124,14 +124,14 @@ const TrustHistoryChart: React.FC<{ points: ChartPoint[]; threshold: number }> =
 const RuleTable: React.FC<{ rules: TrustRuleFired[] }> = ({ rules }) => {
   if (rules.length === 0) {
     return (
-      <p className="text-xs text-slate-500 p-3 rounded-lg bg-slate-950 border border-slate-800">
+      <p className="text-xs text-slate-500 p-3 rounded-lg bg-slate-950 border border-zinc-800">
         No rule fired for this snapshot — the score was carried forward or assigned at enrollment.
       </p>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-slate-800">
+    <div className="overflow-x-auto rounded-lg border border-zinc-800">
       <table className="w-full text-left text-xs">
         <thead className="bg-slate-950/80 text-slate-400 font-mono uppercase text-[10px]">
           <tr>
@@ -249,7 +249,7 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <Activity className="w-5 h-5 text-teal-400" />
+            <Activity className="w-5 h-5 text-blue-400" />
             Trust Score Detail
           </h1>
           <p className="text-sm text-slate-400 mt-0.5">
@@ -288,9 +288,9 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
         />
       ) : (
         <>
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3 text-xs">
-              <Sliders className="w-4 h-4 text-teal-400" />
+              <Sliders className="w-4 h-4 text-blue-400" />
               <label htmlFor="trust-node-select" className="text-slate-400">
                 Node:
               </label>
@@ -298,7 +298,7 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
                 id="trust-node-select"
                 value={selectedNodeId}
                 onChange={(e) => setSelectedNodeId(e.target.value)}
-                className="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-teal-500 min-w-[220px]"
+                className="bg-slate-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-blue-500 min-w-[220px]"
               >
                 {nodes.map((node) => (
                   <option key={node.id} value={node.id}>
@@ -319,7 +319,7 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
             {selectedNode && (
               <button
                 onClick={() => onNavigate?.('nodes', selectedNode.id)}
-                className="flex items-center gap-1.5 text-xs text-teal-400 hover:text-teal-300 font-medium"
+                className="flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 font-medium"
               >
                 Node details <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
@@ -339,7 +339,7 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
           ) : (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800">
                   <span className="text-[11px] font-mono uppercase text-slate-400">Current score</span>
                   <div className="mt-2 flex items-center gap-3">
                     <span className="text-2xl font-bold font-mono text-slate-100">
@@ -355,7 +355,7 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800">
                   <span className="text-[11px] font-mono uppercase text-slate-400">Last change</span>
                   <div
                     className={`mt-2 flex items-center gap-2 text-2xl font-bold font-mono ${
@@ -376,7 +376,7 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800">
                   <span className="text-[11px] font-mono uppercase text-slate-400">Evaluations</span>
                   <div className="mt-2 text-2xl font-bold font-mono text-slate-100">{history.length}</div>
                   <p className="text-[11px] text-slate-500 mt-1 font-mono">
@@ -384,7 +384,7 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800">
                   <span className="text-[11px] font-mono uppercase text-slate-400">Policy version</span>
                   <div className="mt-2 text-2xl font-bold font-mono text-slate-100">
                     v{latest?.policy_version ?? '—'}
@@ -397,17 +397,17 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
 
               <TrustHistoryChart points={chronological} threshold={70} />
 
-              <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono flex items-center gap-2">
-                    <Info className="w-4 h-4 text-teal-400" />
+                    <Info className="w-4 h-4 text-blue-400" />
                     Latest evaluation reasons
                   </h2>
                   {latest && <TrustScoreBadge score={latest.score} />}
                 </div>
                 {latest ? (
                   <>
-                    <p className="text-xs text-slate-300 p-3 rounded-lg bg-slate-950 border border-slate-800">
+                    <p className="text-xs text-slate-300 p-3 rounded-lg bg-slate-950 border border-zinc-800">
                       {latest.explanation || 'No explanation text supplied for this evaluation.'}
                     </p>
                     <RuleTable rules={latest.rules_fired} />
@@ -415,8 +415,8 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
                 ) : null}
               </div>
 
-              <div className="rounded-xl bg-slate-900/60 border border-slate-800 overflow-hidden">
-                <div className="px-5 py-3 border-b border-slate-800">
+              <div className="rounded-md bg-zinc-900/70 border border-zinc-800 overflow-hidden">
+                <div className="px-5 py-3 border-b border-zinc-800">
                   <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono">
                     Score history ({history.length})
                   </h2>
@@ -468,7 +468,7 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
                               v{record.policy_version}
                             </td>
                             <td className="py-3 px-4 text-right">
-                              <span className="inline-flex items-center gap-1 text-teal-400 text-[11px] font-mono">
+                              <span className="inline-flex items-center gap-1 text-blue-400 text-[11px] font-mono">
                                 Inspect <ArrowUpRight className="w-3 h-3" />
                               </span>
                             </td>
@@ -492,7 +492,7 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
           maxWidth="2xl"
         >
           <div className="space-y-4 text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-lg bg-slate-950 border border-zinc-800 font-mono">
               <div className="flex items-center gap-3">
                 <TrustScoreBadge score={selectedRecord.score} size="md" />
                 <span className="text-slate-400">
@@ -502,7 +502,7 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
               <span className="text-slate-500">{formatDateTime(selectedRecord.computed_at)}</span>
             </div>
 
-            <p className="text-slate-300 p-3 rounded-lg bg-slate-950 border border-slate-800">
+            <p className="text-slate-300 p-3 rounded-lg bg-slate-950 border border-zinc-800">
               {selectedRecord.explanation || 'No explanation text supplied for this evaluation.'}
             </p>
 
@@ -513,8 +513,8 @@ export const TrustView: React.FC<TrustViewProps> = ({ initialNodeId, onNavigate 
               <RuleTable rules={selectedRecord.rules_fired} />
             </div>
 
-            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500 pt-2 border-t border-slate-800">
-              <CheckCircle2 className="w-3.5 h-3.5 text-teal-400" />
+            <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500 pt-2 border-t border-zinc-800">
+              <CheckCircle2 className="w-3.5 h-3.5 text-blue-400" />
               <span>Policy version v{selectedRecord.policy_version}</span>
               <span>·</span>
               <span>Node: {selectedRecord.node_name}</span>

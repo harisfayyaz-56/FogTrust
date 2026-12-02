@@ -198,10 +198,10 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
                 setStatusFilter('');
               }
             }}
-            className={`text-left p-4 rounded-xl bg-slate-900/60 border transition-colors ${
+            className={`text-left p-4 rounded-md bg-zinc-900/70 border transition-colors ${
               statusFilter === card.key
-                ? 'border-teal-500/60 ring-1 ring-teal-500/20'
-                : 'border-slate-800 hover:border-slate-700'
+                ? 'border-blue-500/60 ring-1 ring-blue-500/20'
+                : 'border-zinc-800 hover:border-slate-700'
             }`}
             title={card.key === 'total' ? 'Show all nodes' : `Filter by ${card.label}`}
           >
@@ -215,7 +215,7 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-wrap items-center justify-between gap-4">
         <form onSubmit={handleSearchSubmit} className="flex items-center gap-2 flex-1 max-w-md">
           <div className="relative w-full">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -224,7 +224,7 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
               placeholder="Search by node name..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500"
+              className="w-full bg-slate-950 border border-zinc-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500"
             />
           </div>
           <button
@@ -242,7 +242,7 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as NodeDisplayStatus | '')}
-              className="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-teal-500"
+              className="bg-slate-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
             >
               <option value="">All Statuses</option>
               <option value="enrolled">Enrolled (no heartbeat)</option>
@@ -261,9 +261,9 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
               step="5"
               value={minTrust}
               onChange={(e) => setMinTrust(Number(e.target.value))}
-              className="w-24 accent-teal-500 cursor-pointer"
+              className="w-24 accent-blue-500 cursor-pointer"
             />
-            <span className="font-mono text-teal-400 font-bold">{minTrust}</span>
+            <span className="font-mono text-blue-400 font-bold">{minTrust}</span>
           </div>
 
           <button
@@ -299,17 +299,17 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
           icon={<Server className="w-5 h-5" />}
         />
       ) : (
-        <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+        <div className="bg-zinc-900/70 border border-zinc-800 rounded-md overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-mono uppercase text-[11px]">
+              <thead className="bg-zinc-950 border-b border-zinc-800 text-zinc-400 font-mono uppercase text-[10px]">
                 <tr>
-                  <th className="py-3 px-4">Node Name</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4">Trust Score</th>
-                  <th className="py-3 px-4">Load / Capacity</th>
-                  <th className="py-3 px-4">Last Heartbeat</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-2.5 px-4">Node Name</th>
+                  <th className="py-2.5 px-4">Status</th>
+                  <th className="py-2.5 px-4">Trust Score</th>
+                  <th className="py-2.5 px-4">Load / Capacity</th>
+                  <th className="py-2.5 px-4">Last Heartbeat</th>
+                  <th className="py-2.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/60 text-slate-300">
@@ -362,7 +362,7 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => onNavigate?.('trust', node.id)}
-                            className="px-2.5 py-1 rounded border border-slate-700 text-teal-300 hover:bg-slate-800 text-xs font-medium transition-colors"
+                            className="px-2.5 py-1 rounded border border-slate-700 text-blue-300 hover:bg-slate-800 text-xs font-medium transition-colors"
                             title="Open trust score history and rule reasons"
                           >
                             Trust detail
@@ -402,7 +402,7 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
           maxWidth="xl"
         >
           <div className="space-y-4 text-xs">
-            <div className="grid grid-cols-2 gap-4 p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono">
+            <div className="grid grid-cols-2 gap-4 p-3 rounded-lg bg-slate-950 border border-zinc-800 font-mono">
               <div>
                 <span className="text-slate-500 block text-[10px] uppercase">Node UUID</span>
                 <span className="text-slate-200 select-all break-all">{selectedNode.id}</span>
@@ -428,14 +428,14 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
+            <div className="p-3 rounded-lg bg-slate-950 border border-zinc-800">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-slate-500 text-[10px] uppercase font-mono">
                   Ed25519 Public Key Fingerprint (SHA-256)
                 </span>
                 <button
                   onClick={() => handleCopy(selectedNode.key_fingerprint)}
-                  className="flex items-center gap-1 text-[11px] text-teal-400 hover:text-teal-300 font-mono"
+                  className="flex items-center gap-1 text-[11px] text-blue-400 hover:text-blue-300 font-mono"
                 >
                   {copiedFingerprint === selectedNode.key_fingerprint ? (
                     <>
@@ -485,14 +485,14 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
               </div>
             )}
 
-            <div className="flex justify-end pt-2 border-t border-slate-800">
+            <div className="flex justify-end pt-2 border-t border-zinc-800">
               <button
                 onClick={() => {
                   const nodeId = selectedNode.id;
                   setSelectedNode(null);
                   onNavigate?.('trust', nodeId);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium"
               >
                 <ArrowUpRight className="w-3.5 h-3.5" />
                 <span>View trust history & reasons</span>
@@ -532,7 +532,7 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1">
                 Type exact node name to confirm (
-                <span className="font-mono text-teal-400">{nodeToRevoke.name}</span>):
+                <span className="font-mono text-blue-400">{nodeToRevoke.name}</span>):
               </label>
               <input
                 type="text"
@@ -561,7 +561,7 @@ export const NodesView: React.FC<NodesViewProps> = ({ onNavigate }) => {
               </span>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
               <button
                 type="button"
                 onClick={() => setNodeToRevoke(null)}

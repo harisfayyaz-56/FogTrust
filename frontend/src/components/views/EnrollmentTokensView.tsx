@@ -149,7 +149,7 @@ export const EnrollmentTokensView: React.FC = () => {
               setIsCreateOpen(true);
               setCreateError(null);
             }}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" />
             <span>Generate Token</span>
@@ -158,13 +158,13 @@ export const EnrollmentTokensView: React.FC = () => {
       </div>
 
       {/* Filter bar */}
-      <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between gap-4">
+      <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-xs text-slate-400">
           <span>Filter Status:</span>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-teal-500"
+            className="bg-slate-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
           >
             <option value="">All Tokens</option>
             <option value="pending">Pending (Valid)</option>
@@ -195,10 +195,10 @@ export const EnrollmentTokensView: React.FC = () => {
           icon={<KeyRound className="w-5 h-5" />}
         />
       ) : (
-        <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+        <div className="bg-zinc-900/70 border border-zinc-800 rounded-md overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-mono uppercase text-[11px]">
+              <thead className="bg-slate-950/80 border-b border-zinc-800 text-slate-400 font-mono uppercase text-[11px]">
                 <tr>
                   <th className="py-3 px-4">Label</th>
                   <th className="py-3 px-4">Status</th>
@@ -285,7 +285,7 @@ export const EnrollmentTokensView: React.FC = () => {
                 value={label}
                 onChange={(e) => setLabel(e.target.value)}
                 placeholder="e.g. gateway in lab 2"
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-teal-500"
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -300,7 +300,7 @@ export const EnrollmentTokensView: React.FC = () => {
                   max="1440"
                   value={expiresMinutes}
                   onChange={(e) => setExpiresMinutes(Number(e.target.value))}
-                  className="w-28 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-teal-500"
+                  className="w-28 bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-blue-500"
                 />
                 <span className="text-xs text-slate-400">
                   Valid until: {new Date(Date.now() + expiresMinutes * 60000).toLocaleTimeString()}
@@ -308,7 +308,7 @@ export const EnrollmentTokensView: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
               <button
                 type="button"
                 onClick={() => setIsCreateOpen(false)}
@@ -319,7 +319,7 @@ export const EnrollmentTokensView: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting || !label.trim()}
-                className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors"
+                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors"
               >
                 {isSubmitting ? 'Generating...' : 'Generate Secret'}
               </button>
@@ -349,13 +349,13 @@ export const EnrollmentTokensView: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3 bg-slate-950 border border-slate-800 rounded-lg flex items-center justify-between gap-2">
-              <code className="text-xs font-mono text-teal-300 break-all select-all">
+            <div className="p-3 bg-slate-950 border border-zinc-800 rounded-lg flex items-center justify-between gap-2">
+              <code className="text-xs font-mono text-blue-300 break-all select-all">
                 {revealedToken}
               </code>
               <button
                 onClick={() => copyToClipboard(revealedToken)}
-                className="px-3 py-1.5 bg-teal-600 hover:bg-teal-500 text-white rounded text-xs font-medium shrink-0 flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded text-xs font-medium shrink-0 flex items-center gap-1.5 transition-colors"
               >
                 {hasCopied ? (
                   <>
@@ -373,12 +373,12 @@ export const EnrollmentTokensView: React.FC = () => {
 
             <div className="text-[11px] text-slate-400 font-mono">
               CLI command to enroll node:
-              <pre className="mt-1 p-2 bg-slate-950 border border-slate-800 rounded text-slate-300 overflow-x-auto">
+              <pre className="mt-1 p-2 bg-slate-950 border border-zinc-800 rounded text-slate-300 overflow-x-auto">
                 FOGTRUST_ENROLL_TOKEN={revealedToken} python -m fogtrust_crypto.node_sim enroll ...
               </pre>
             </div>
 
-            <div className="flex justify-end pt-2 border-t border-slate-800">
+            <div className="flex justify-end pt-2 border-t border-zinc-800">
               <button
                 onClick={() => setRevealedToken(null)}
                 className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-medium"

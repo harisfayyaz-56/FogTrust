@@ -95,7 +95,7 @@ export const OverviewView: React.FC<{ onNavigate: (tab: string) => void }> = ({ 
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="p-4 rounded border border-slate-800 bg-slate-900/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-4 rounded border border-zinc-800 bg-zinc-900/70 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-base font-semibold text-slate-100">
             System Overview
@@ -146,7 +146,7 @@ export const OverviewView: React.FC<{ onNavigate: (tab: string) => void }> = ({ 
       {/* Key Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Active Nodes */}
-        <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-colors">
+        <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 hover:border-slate-700 transition-colors">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-medium uppercase font-mono">Active Nodes</span>
             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
@@ -171,10 +171,10 @@ export const OverviewView: React.FC<{ onNavigate: (tab: string) => void }> = ({ 
         </div>
 
         {/* Average Trust Score */}
-        <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-colors">
+        <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 hover:border-slate-700 transition-colors">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-medium uppercase font-mono">Avg Fleet Trust</span>
-            <div className="w-8 h-8 rounded-lg bg-teal-500/10 text-teal-400 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center">
               <TrendingUp className="w-4 h-4" />
             </div>
           </div>
@@ -183,12 +183,12 @@ export const OverviewView: React.FC<{ onNavigate: (tab: string) => void }> = ({ 
             <span className="text-xs text-slate-500 font-mono">/ 100 max</span>
           </div>
           <div className="mt-2 text-xs text-slate-400">
-            Admission threshold: <span className="text-teal-400 font-mono font-medium">&gt;= 70</span>
+            Admission threshold: <span className="text-blue-400 font-mono font-medium">&gt;= 70</span>
           </div>
         </div>
 
         {/* Security Decider Interventions */}
-        <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-colors">
+        <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 hover:border-slate-700 transition-colors">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-medium uppercase font-mono">Security Interventions</span>
             <div className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center">
@@ -205,7 +205,7 @@ export const OverviewView: React.FC<{ onNavigate: (tab: string) => void }> = ({ 
         </div>
 
         {/* Audit Chain Status */}
-        <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-colors">
+        <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 hover:border-slate-700 transition-colors">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-medium uppercase font-mono">Audit Hash Chain</span>
             <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
@@ -236,18 +236,18 @@ export const OverviewView: React.FC<{ onNavigate: (tab: string) => void }> = ({ 
       {/* Main Grid: Fleet Status & Recent Explainable Decisions */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Node Fleet Overview Card */}
-        <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+        <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Server className="w-4 h-4 text-teal-400" />
+                <Server className="w-4 h-4 text-blue-400" />
                 <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono">
                   Enrolled Edge Nodes
                 </h2>
               </div>
               <button
                 onClick={() => onNavigate('nodes')}
-                className="text-xs text-teal-400 hover:text-teal-300 font-medium"
+                className="text-xs text-blue-400 hover:text-blue-300 font-medium"
               >
                 View all &rarr;
               </button>
@@ -280,11 +280,11 @@ export const OverviewView: React.FC<{ onNavigate: (tab: string) => void }> = ({ 
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <div className="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs text-slate-400">
             <span>Scheduling Rule: Nodes with Trust &gt;= 70 receive priority dispatch</span>
             <button
               onClick={() => onNavigate('tasks')}
-              className="text-teal-400 hover:text-teal-300 font-medium"
+              className="text-blue-400 hover:text-blue-300 font-medium"
             >
               Task Queue ({tasks.length}) &rarr;
             </button>
@@ -292,18 +292,18 @@ export const OverviewView: React.FC<{ onNavigate: (tab: string) => void }> = ({ 
         </div>
 
         {/* Explainable Security Decisions (FR-7 Highlight) */}
-        <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+        <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <FileCheck className="w-4 h-4 text-teal-400" />
+                <FileCheck className="w-4 h-4 text-blue-400" />
                 <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono">
                   Explainable Decisions (FR-7)
                 </h2>
               </div>
               <button
                 onClick={() => onNavigate('evidence')}
-                className="text-xs text-teal-400 hover:text-teal-300 font-medium"
+                className="text-xs text-blue-400 hover:text-blue-300 font-medium"
               >
                 Inspect all &rarr;
               </button>
@@ -313,7 +313,7 @@ export const OverviewView: React.FC<{ onNavigate: (tab: string) => void }> = ({ 
               {decisions.slice(0, 3).map((d) => (
                 <div
                   key={d.decision_id}
-                  className="p-3 rounded-lg bg-slate-950/60 border border-slate-800 hover:border-slate-700 transition-colors"
+                  className="p-3 rounded-lg bg-slate-950/60 border border-zinc-800 hover:border-slate-700 transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -341,11 +341,11 @@ export const OverviewView: React.FC<{ onNavigate: (tab: string) => void }> = ({ 
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <div className="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs text-slate-400">
             <span>Every admission or denial stores exact rules and non-secret evidence</span>
             <button
               onClick={() => onNavigate('evidence')}
-              className="text-teal-400 hover:text-teal-300 font-medium"
+              className="text-blue-400 hover:text-blue-300 font-medium"
             >
               Full Evidence Table &rarr;
             </button>
