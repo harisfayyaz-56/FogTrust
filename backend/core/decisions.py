@@ -81,7 +81,7 @@ def record_decision(
         evidence=redact(evidence or {}),
         engine_name=str(engine_name)[:48],
         engine_version=str(engine_version)[:16],
-        policy_version=policy_version,
+        policy_version=1 if policy_version is None else policy_version,
         thresholds=redact(thresholds or {}),
         request_id=str(getattr(request, "request_id", "") or "")[:36],
         decided_at=decided_at or timezone.now(),
