@@ -264,12 +264,12 @@ export const AdminSettingsView: React.FC = () => {
       <div className="space-y-6">
         <div>
           <h1 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <Cog className="w-5 h-5 text-teal-400" />
+            <Cog className="w-5 h-5 text-blue-400" />
             Administrator Settings
           </h1>
           <p className="text-sm text-slate-400 mt-0.5">Trust threshold and rule-weight administration.</p>
         </div>
-        <div className="p-8 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col items-center text-center gap-3">
+        <div className="p-8 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-col items-center text-center gap-3">
           <div className="w-12 h-12 rounded-full bg-rose-950/70 border border-rose-800 flex items-center justify-center">
             <Lock className="w-6 h-6 text-rose-400" />
           </div>
@@ -290,7 +290,7 @@ export const AdminSettingsView: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <Cog className="w-5 h-5 text-teal-400" />
+            <Cog className="w-5 h-5 text-blue-400" />
             Administrator Settings
           </h1>
           <p className="text-sm text-slate-400 mt-0.5">
@@ -309,7 +309,7 @@ export const AdminSettingsView: React.FC = () => {
         </button>
       </div>
 
-      <div className="p-4 rounded-xl bg-amber-950/20 border border-amber-900/60 flex items-start gap-3 text-xs text-amber-200">
+      <div className="p-4 rounded-md bg-amber-950/20 border border-amber-900/60 flex items-start gap-3 text-xs text-amber-200">
         <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
         <div>
           <p className="font-semibold text-amber-300">High-impact security configuration</p>
@@ -342,7 +342,7 @@ export const AdminSettingsView: React.FC = () => {
       ) : (
         <>
           {successMessage && (
-            <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-800 flex items-start justify-between gap-3 text-xs text-emerald-200">
+            <div className="p-4 rounded-md bg-emerald-950/40 border border-emerald-800 flex items-start justify-between gap-3 text-xs text-emerald-200">
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <div>
@@ -357,10 +357,10 @@ export const AdminSettingsView: React.FC = () => {
           )}
 
           {/* Current version */}
-          <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono uppercase text-slate-400">Active version</span>
-              <span className="px-2 py-0.5 rounded-md bg-teal-950 border border-teal-800 text-teal-300 font-mono text-sm font-bold">
+              <span className="px-2 py-0.5 rounded-md bg-blue-950 border border-blue-800 text-blue-300 font-mono text-sm font-bold">
                 v{policy.version}
               </span>
               <span className="text-xs text-slate-400 font-mono">
@@ -371,9 +371,9 @@ export const AdminSettingsView: React.FC = () => {
           </div>
 
           <form onSubmit={handleReview} noValidate className="space-y-5">
-            <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
+            <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 space-y-3">
               <div className="flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-teal-400" />
+                <Sliders className="w-4 h-4 text-blue-400" />
                 <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono">
                   Scheduler trust threshold
                 </h2>
@@ -392,7 +392,7 @@ export const AdminSettingsView: React.FC = () => {
                     value={threshold}
                     onChange={(e) => setThreshold(Number(e.target.value))}
                     className={`w-32 bg-slate-950 border rounded-lg px-3 py-2 text-sm text-slate-100 font-mono focus:outline-none ${
-                      formErrors.trust_threshold ? 'border-rose-600 focus:border-rose-500' : 'border-slate-700 focus:border-teal-500'
+                      formErrors.trust_threshold ? 'border-rose-600 focus:border-rose-500' : 'border-slate-700 focus:border-blue-500'
                     }`}
                   />
                 </div>
@@ -403,7 +403,7 @@ export const AdminSettingsView: React.FC = () => {
                   step="1"
                   value={Number.isFinite(threshold) ? threshold : 0}
                   onChange={(e) => setThreshold(Number(e.target.value))}
-                  className="flex-1 min-w-[200px] accent-teal-500 cursor-pointer"
+                  className="flex-1 min-w-[200px] accent-blue-500 cursor-pointer"
                   aria-label="Trust threshold slider"
                 />
                 <span className="text-xs text-slate-400 font-mono">
@@ -415,7 +415,7 @@ export const AdminSettingsView: React.FC = () => {
               )}
             </div>
 
-            <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-4">
+            <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono">
                   Rule weights
@@ -427,7 +427,7 @@ export const AdminSettingsView: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {WEIGHT_FIELDS.map((field) => (
-                  <div key={field.key} className="p-3 rounded-lg bg-slate-950 border border-slate-800">
+                  <div key={field.key} className="p-3 rounded-lg bg-slate-950 border border-zinc-800">
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <label htmlFor={`weight-${field.key}`} className="block text-xs font-medium text-slate-200">
@@ -448,7 +448,7 @@ export const AdminSettingsView: React.FC = () => {
                           setWeights((current) => ({ ...current, [field.key]: Number(e.target.value) }))
                         }
                         className={`w-24 bg-slate-900 border rounded-lg px-2.5 py-1.5 text-sm text-slate-100 font-mono text-right focus:outline-none ${
-                          formErrors[field.key] ? 'border-rose-600 focus:border-rose-500' : 'border-slate-700 focus:border-teal-500'
+                          formErrors[field.key] ? 'border-rose-600 focus:border-rose-500' : 'border-slate-700 focus:border-blue-500'
                         }`}
                       />
                     </div>
@@ -459,7 +459,7 @@ export const AdminSettingsView: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
+            <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 space-y-2">
               <label htmlFor="change-reason" className="block text-xs font-medium text-slate-300">
                 Mandatory change reason (audited, at least 10 characters)
               </label>
@@ -470,7 +470,7 @@ export const AdminSettingsView: React.FC = () => {
                 onChange={(e) => setChangeReason(e.target.value)}
                 placeholder="e.g. Raise the integrity penalty after the T4 tamper simulation"
                 className={`w-full bg-slate-950 border rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none ${
-                  formErrors.change_reason ? 'border-rose-600 focus:border-rose-500' : 'border-slate-700 focus:border-teal-500'
+                  formErrors.change_reason ? 'border-rose-600 focus:border-rose-500' : 'border-slate-700 focus:border-blue-500'
                 }`}
               />
               <div className="flex items-center justify-between">
@@ -508,7 +508,7 @@ export const AdminSettingsView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors flex items-center gap-1.5"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   <span>Review changes</span>
@@ -538,7 +538,7 @@ export const AdminSettingsView: React.FC = () => {
               </p>
             </div>
 
-            <div className="rounded-lg border border-slate-800 overflow-hidden">
+            <div className="rounded-lg border border-zinc-800 overflow-hidden">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-950/80 text-slate-400 font-mono uppercase text-[10px]">
                   <tr>
@@ -555,14 +555,14 @@ export const AdminSettingsView: React.FC = () => {
                         <span className="block text-[10px] font-mono text-slate-500">{change.key}</span>
                       </td>
                       <td className="py-2 px-3 font-mono text-slate-400">{change.before}</td>
-                      <td className="py-2 px-3 font-mono font-bold text-teal-300">{change.after}</td>
+                      <td className="py-2 px-3 font-mono font-bold text-blue-300">{change.after}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
+            <div className="p-3 rounded-lg bg-slate-950 border border-zinc-800">
               <span className="text-slate-500 text-[10px] font-mono uppercase block mb-1">Change reason</span>
               <p className="text-slate-300">{changeReason.trim()}</p>
             </div>
@@ -573,7 +573,7 @@ export const AdminSettingsView: React.FC = () => {
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
               <button
                 type="button"
                 onClick={() => setIsConfirmOpen(false)}
@@ -586,7 +586,7 @@ export const AdminSettingsView: React.FC = () => {
                 type="button"
                 onClick={handleConfirmPublish}
                 disabled={isSaving}
-                className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors flex items-center gap-1.5 disabled:opacity-50"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>{isSaving ? 'Publishing…' : `Publish v${(policy.version || 0) + 1}`}</span>

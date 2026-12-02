@@ -117,7 +117,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ onNavigate }) => {
           {isAdmin && (
             <button
               onClick={() => onNavigate?.('settings')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors shadow-sm"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors shadow-sm"
             >
               <Cog className="w-4 h-4" />
               <span>Edit in Admin Settings</span>
@@ -126,11 +126,11 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3 text-xs text-slate-300">
-        <Info className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+      <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800 flex items-start gap-3 text-xs text-slate-300">
+        <Info className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
         <p>
           This page is informational for every role. Policy changes are restricted to Administrators and
-          are performed from <span className="font-mono text-teal-300">Admin Settings</span> with numeric
+          are performed from <span className="font-mono text-blue-300">Admin Settings</span> with numeric
           validation, an explicit confirm step, and a mandatory audited change reason.
         </p>
       </div>
@@ -148,11 +148,11 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ onNavigate }) => {
       ) : (
         <div className="space-y-6">
           {/* Active Policy Version Badge */}
-          <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-mono uppercase text-slate-400">Active Version</span>
-                <span className="px-2 py-0.5 rounded-md bg-teal-950 border border-teal-800 text-teal-300 font-mono text-sm font-bold">
+                <span className="px-2 py-0.5 rounded-md bg-blue-950 border border-blue-800 text-blue-300 font-mono text-sm font-bold">
                   v{policy.version}
                 </span>
                 <span className="text-xs text-slate-500">•</span>
@@ -176,11 +176,11 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ onNavigate }) => {
 
           {/* Thresholds Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800">
               <span className="text-slate-400 text-xs font-mono uppercase">
                 Scheduler Trust Threshold
               </span>
-              <div className="text-2xl font-bold font-mono text-teal-400 mt-2">
+              <div className="text-2xl font-bold font-mono text-blue-400 mt-2">
                 &gt;= {threshold ?? '—'}
               </div>
               <p className="text-[11px] text-slate-400 mt-1">
@@ -188,7 +188,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ onNavigate }) => {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800">
               <span className="text-slate-400 text-xs font-mono uppercase">
                 Auto-Revocation Cutoff
               </span>
@@ -200,7 +200,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ onNavigate }) => {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800">
               <span className="text-slate-400 text-xs font-mono uppercase">
                 Anti-Replay Window (s)
               </span>
@@ -212,7 +212,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ onNavigate }) => {
               </p>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+            <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800">
               <span className="text-slate-400 text-xs font-mono uppercase">
                 Heartbeat Frequency
               </span>
@@ -226,10 +226,10 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ onNavigate }) => {
           </div>
 
           {/* Rule Weights Breakdown */}
-          <div className="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-4">
+          <div className="p-5 rounded-md bg-zinc-900/70 border border-zinc-800 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-teal-400" />
+                <ShieldCheck className="w-4 h-4 text-blue-400" />
                 Rule Weights
               </h2>
               <span className="text-[11px] font-mono text-slate-500">
@@ -246,7 +246,7 @@ export const PolicyView: React.FC<PolicyViewProps> = ({ onNavigate }) => {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 font-mono text-xs">
                 {weightRows.map((row) => (
-                  <div key={row.key} className="p-3 bg-slate-950 border border-slate-800 rounded-lg">
+                  <div key={row.key} className="p-3 bg-slate-950 border border-zinc-800 rounded-lg">
                     <span className="text-slate-400 block text-[11px] uppercase">{row.label}</span>
                     <span
                       className={`font-bold text-base ${

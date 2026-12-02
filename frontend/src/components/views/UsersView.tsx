@@ -135,7 +135,7 @@ export const UsersView: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <Users className="w-5 h-5 text-teal-400" />
+            <Users className="w-5 h-5 text-blue-400" />
             Human User & Role Management
           </h1>
           <p className="text-sm text-slate-400 mt-0.5">
@@ -156,7 +156,7 @@ export const UsersView: React.FC = () => {
               setIsCreateOpen(true);
               setCreateError(null);
             }}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors shadow-sm"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" />
             <span>Add User</span>
@@ -165,13 +165,13 @@ export const UsersView: React.FC = () => {
       </div>
 
       {/* Filter toolbar */}
-      <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between gap-4">
+      <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 text-xs text-slate-400">
           <span>Filter Role:</span>
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
-            className="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-teal-500"
+            className="bg-slate-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
           >
             <option value="">All Roles</option>
             <option value="admin">Administrators</option>
@@ -201,10 +201,10 @@ export const UsersView: React.FC = () => {
           icon={<Users className="w-5 h-5" />}
         />
       ) : (
-        <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+        <div className="bg-zinc-900/70 border border-zinc-800 rounded-md overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-mono uppercase text-[11px]">
+              <thead className="bg-slate-950/80 border-b border-zinc-800 text-slate-400 font-mono uppercase text-[11px]">
                 <tr>
                   <th className="py-3 px-4">Username</th>
                   <th className="py-3 px-4">Role</th>
@@ -221,7 +221,7 @@ export const UsersView: React.FC = () => {
                       <td className="py-3.5 px-4 font-mono font-medium text-slate-200 flex items-center gap-2">
                         <span>{user.username}</span>
                         {isCurrent && (
-                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-teal-950 text-teal-400 border border-teal-800 font-mono">
+                          <span className="text-[10px] px-1.5 py-0.2 rounded bg-blue-950 text-blue-400 border border-blue-800 font-mono">
                             You
                           </span>
                         )}
@@ -290,7 +290,7 @@ export const UsersView: React.FC = () => {
                 value={newUsername}
                 onChange={(e) => setNewUsername(e.target.value)}
                 placeholder="e.g. operator2"
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 font-mono focus:outline-none focus:border-teal-500"
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 font-mono focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -304,7 +304,7 @@ export const UsersView: React.FC = () => {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 font-mono focus:outline-none focus:border-teal-500"
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 font-mono focus:outline-none focus:border-blue-500"
               />
               <span className="text-[10px] text-slate-500 mt-1 block">
                 Must be at least 10 characters and satisfy Django password validation.
@@ -318,7 +318,7 @@ export const UsersView: React.FC = () => {
               <select
                 value={newRole}
                 onChange={(e) => setNewRole(e.target.value as UserRole)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-teal-500"
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-blue-500"
               >
                 <option value="viewer">Viewer (Read-only)</option>
                 <option value="operator">Operator (Task Dispatch & Report Export)</option>
@@ -326,7 +326,7 @@ export const UsersView: React.FC = () => {
               </select>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
               <button
                 type="button"
                 onClick={() => setIsCreateOpen(false)}
@@ -337,7 +337,7 @@ export const UsersView: React.FC = () => {
               <button
                 type="submit"
                 disabled={isCreating}
-                className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors"
+                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors"
               >
                 {isCreating ? 'Creating...' : 'Create User'}
               </button>
@@ -393,14 +393,14 @@ export const UsersView: React.FC = () => {
                     checked={editActive}
                     onChange={(e) => setEditActive(e.target.checked)}
                     disabled={selectedUser.username === currentUser?.username}
-                    className="accent-teal-500 rounded"
+                    className="accent-blue-500 rounded"
                   />
                   <span>Active (User can log in and issue commands)</span>
                 </label>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-zinc-800">
               <button
                 type="button"
                 onClick={() => setSelectedUser(null)}
@@ -411,7 +411,7 @@ export const UsersView: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors"
+                className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors"
               >
                 {isSaving ? 'Saving...' : 'Save Changes'}
               </button>

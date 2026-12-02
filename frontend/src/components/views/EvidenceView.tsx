@@ -213,7 +213,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
 
       {/* Hash-chain integrity indicator */}
       {!canViewAudit ? (
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start gap-3 text-xs text-slate-400">
+        <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800 flex items-start gap-3 text-xs text-slate-400">
           <Lock className="w-5 h-5 text-slate-500 shrink-0 mt-0.5" />
           <div>
             <p className="font-semibold text-slate-300">Audit hash chain is administrator-managed</p>
@@ -225,7 +225,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
           </div>
         </div>
       ) : chainError ? (
-        <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-800/80 flex items-start gap-3 text-amber-200">
+        <div className="p-4 rounded-md bg-amber-950/40 border border-amber-800/80 flex items-start gap-3 text-amber-200">
           <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
           <div className="text-xs">
             <p className="font-bold">Hash-chain status unavailable</p>
@@ -233,13 +233,13 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
           </div>
         </div>
       ) : isVerifying && !chainReport ? (
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-3 text-xs text-slate-400">
-          <RotateCcw className="w-4 h-4 text-teal-400 animate-spin" />
+        <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800 flex items-center gap-3 text-xs text-slate-400">
+          <RotateCcw className="w-4 h-4 text-blue-400 animate-spin" />
           <span>Recomputing SHA-256 hash-chain links…</span>
         </div>
       ) : chainReport ? (
         <div
-          className={`p-4 rounded-xl border flex items-center justify-between gap-4 ${
+          className={`p-4 rounded-md border flex items-center justify-between gap-4 ${
             chainReport.valid
               ? 'bg-emerald-950/40 border-emerald-800/80 text-emerald-200'
               : 'bg-rose-950/60 border-rose-800 text-rose-200'
@@ -274,14 +274,14 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono flex items-center gap-2">
-            <Layers className="w-4 h-4 text-teal-400" />
+            <Layers className="w-4 h-4 text-blue-400" />
             Security decisions
           </h2>
           <span className="text-[11px] font-mono text-slate-500">{filteredDecisions.length} records</span>
         </div>
 
         {/* Demo scenario chips */}
-        <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-wrap items-center gap-2 text-xs">
+        <div className="p-3 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-wrap items-center gap-2 text-xs">
           <span className="text-slate-400 font-mono text-[11px] uppercase mr-1">Demo Scenarios:</span>
           {[
             { code: 'OK', label: 'Normal Operation (OK)', tone: 'emerald' },
@@ -299,7 +299,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
                     : scenario.tone === 'amber'
                     ? 'bg-amber-950 border-amber-700 text-amber-300'
                     : 'bg-rose-950 border-rose-700 text-rose-300'
-                  : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                  : 'bg-slate-950 border-zinc-800 text-slate-400 hover:text-slate-200'
               }`}
             >
               {scenario.label}
@@ -308,7 +308,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
           {reasonCodeFilter && (
             <button
               onClick={() => setReasonCodeFilter('')}
-              className="text-[11px] text-teal-400 hover:underline ml-2"
+              className="text-[11px] text-blue-400 hover:underline ml-2"
             >
               Clear scenario filter
             </button>
@@ -316,7 +316,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
         </div>
 
         {/* Filters */}
-        <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+        <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-wrap items-center justify-between gap-4">
           <div className="relative flex-1 min-w-[240px]">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
@@ -324,7 +324,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
               placeholder="Search explanations, reason codes, subject IDs..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500"
+              className="w-full bg-slate-950 border border-zinc-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500"
             />
           </div>
 
@@ -335,7 +335,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
               <select
                 value={subjectFilter}
                 onChange={(e) => setSubjectFilter(e.target.value)}
-                className="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-teal-500"
+                className="bg-slate-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
               >
                 <option value="">All Subjects</option>
                 <option value="heartbeat">Heartbeats</option>
@@ -353,7 +353,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
               <select
                 value={decisionFilter}
                 onChange={(e) => setDecisionFilter(e.target.value)}
-                className="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-teal-500"
+                className="bg-slate-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
               >
                 <option value="">All Outcomes</option>
                 <option value="allow">Allow</option>
@@ -378,10 +378,10 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
             icon={<FileCheck2 className="w-5 h-5" />}
           />
         ) : (
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+          <div className="bg-zinc-900/70 border border-zinc-800 rounded-md overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-mono uppercase text-[11px]">
+                <thead className="bg-slate-950/80 border-b border-zinc-800 text-slate-400 font-mono uppercase text-[11px]">
                   <tr>
                     <th className="py-3 px-4">Decision</th>
                     <th className="py-3 px-4">Subject</th>
@@ -412,14 +412,14 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
                         <span className="line-clamp-2">{decision.explanation}</span>
                       </td>
                       <td className="py-3.5 px-4 font-mono text-[11px] text-slate-400">
-                        <span className="px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300">
+                        <span className="px-1.5 py-0.5 rounded bg-slate-950 border border-zinc-800 text-slate-300">
                           {decision.rules_fired.filter((rule) => rule.passed).length}/{decision.rules_fired.length} passed
                         </span>
                       </td>
                       <td className="py-3.5 px-4 font-mono text-[11px] text-slate-400">
                         {decision.latency_ms.toFixed(2)} ms
                       </td>
-                      <td className="py-3.5 px-4 text-right text-teal-400 group-hover:text-teal-300">
+                      <td className="py-3.5 px-4 text-right text-blue-400 group-hover:text-blue-300">
                         <span className="text-xs font-mono flex items-center justify-end gap-1">
                           Inspect <ArrowRight className="w-3 h-3" />
                         </span>
@@ -453,7 +453,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
             <select
               value={heartbeatCodeFilter}
               onChange={(e) => setHeartbeatCodeFilter(e.target.value as HeartbeatRejectionCode | '')}
-              className="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-teal-500"
+              className="bg-slate-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
             >
               <option value="">All rejection reasons</option>
               {HEARTBEAT_REJECTION_CODES.map((code) => (
@@ -480,10 +480,10 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
             icon={<ShieldCheck className="w-5 h-5" />}
           />
         ) : (
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+          <div className="bg-zinc-900/70 border border-zinc-800 rounded-md overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-mono uppercase text-[11px]">
+                <thead className="bg-slate-950/80 border-b border-zinc-800 text-slate-400 font-mono uppercase text-[11px]">
                   <tr>
                     <th className="py-3 px-4">Received</th>
                     <th className="py-3 px-4">Node</th>
@@ -538,7 +538,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-sm font-bold text-slate-100 uppercase tracking-wider font-mono flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-teal-400" />
+              <ShieldCheck className="w-4 h-4 text-blue-400" />
               Audit trail
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -549,7 +549,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
           {canViewAudit && onNavigate && (
             <button
               onClick={() => onNavigate('audit')}
-              className="flex items-center gap-1.5 text-xs text-teal-400 hover:text-teal-300 font-medium"
+              className="flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 font-medium"
             >
               Open full audit log <ArrowRight className="w-3.5 h-3.5" />
             </button>
@@ -569,10 +569,10 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
         ) : auditEvents.length === 0 ? (
           <EmptyState title="No audit events" description="The audit ledger has no events yet." />
         ) : (
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+          <div className="bg-zinc-900/70 border border-zinc-800 rounded-md overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-mono uppercase text-[11px]">
+                <thead className="bg-slate-950/80 border-b border-zinc-800 text-slate-400 font-mono uppercase text-[11px]">
                   <tr>
                     <th className="py-3 px-4">Seq</th>
                     <th className="py-3 px-4">Timestamp</th>
@@ -585,7 +585,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
                 <tbody className="divide-y divide-slate-800/60 text-slate-300">
                   {auditEvents.slice(0, 8).map((event) => (
                     <tr key={event.sequence} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="py-3 px-4 font-mono font-bold text-teal-400">#{event.sequence}</td>
+                      <td className="py-3 px-4 font-mono font-bold text-blue-400">#{event.sequence}</td>
                       <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
                         <span title={formatDateTime(event.timestamp)}>{formatRelativeTime(event.timestamp)}</span>
                       </td>
@@ -614,7 +614,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
               </table>
             </div>
             {auditEvents.length > 8 && (
-              <div className="px-4 py-2 border-t border-slate-800 text-[11px] font-mono text-slate-500">
+              <div className="px-4 py-2 border-t border-zinc-800 text-[11px] font-mono text-slate-500">
                 Showing the 8 most recent of {auditEvents.length} events.
               </div>
             )}
@@ -631,7 +631,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
           maxWidth="2xl"
         >
           <div className="space-y-5 text-xs">
-            <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-4 font-mono">
+            <div className="p-3 rounded-lg bg-slate-950 border border-zinc-800 flex flex-wrap items-center justify-between gap-4 font-mono">
               <div className="flex items-center gap-3">
                 <Badge label={selectedDecision.decision} size="md" />
                 <span className="text-slate-400 uppercase text-xs">{selectedDecision.subject_type}</span>
@@ -640,11 +640,11 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
               </div>
               <div className="text-slate-400 text-[11px]">
                 Engine Latency:{' '}
-                <strong className="text-teal-400">{selectedDecision.latency_ms.toFixed(2)} ms</strong>
+                <strong className="text-blue-400">{selectedDecision.latency_ms.toFixed(2)} ms</strong>
               </div>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-slate-850/70 border border-slate-800">
+            <div className="p-3.5 rounded-lg bg-slate-850/70 border border-zinc-800">
               <span className="text-slate-500 text-[10px] uppercase font-mono block mb-1">
                 Plain-Text Human Explanation (Safe for Display)
               </span>
@@ -657,7 +657,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
               <span className="text-slate-400 text-xs font-mono uppercase tracking-wider block mb-2">
                 Rules Evaluated by Security Engine ({selectedDecision.rules_fired.length})
               </span>
-              <div className="divide-y divide-slate-800 border border-slate-800 rounded-lg overflow-hidden bg-slate-950">
+              <div className="divide-y divide-slate-800 border border-zinc-800 rounded-lg overflow-hidden bg-slate-950">
                 {selectedDecision.rules_fired.map((rule, index) => (
                   <div key={index} className="p-2.5 flex items-start gap-3">
                     {rule.passed ? (
@@ -687,14 +687,14 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({ onNavigate }) => {
               <span className="text-slate-400 text-xs font-mono uppercase tracking-wider block mb-2">
                 Supporting Evidence (Zero Secrets / Non-Sensitive)
               </span>
-              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800">
+              <div className="p-3 rounded-lg bg-slate-950 border border-zinc-800">
                 <pre className="font-mono text-[11px] text-slate-300 overflow-x-auto whitespace-pre-wrap select-all">
                   {JSON.stringify(selectedDecision.evidence, null, 2)}
                 </pre>
               </div>
             </div>
 
-            <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-3 text-[11px] font-mono text-slate-400">
+            <div className="p-3 rounded-lg bg-slate-950/60 border border-zinc-800 grid grid-cols-2 sm:grid-cols-3 gap-3 text-[11px] font-mono text-slate-400">
               <div>
                 <span className="text-slate-500 block text-[10px]">ENGINE</span>
                 {selectedDecision.engine_name} v{selectedDecision.engine_version}

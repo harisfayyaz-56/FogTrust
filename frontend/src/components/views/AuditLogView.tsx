@@ -125,7 +125,7 @@ export const AuditLogView: React.FC = () => {
           <button
             onClick={handleVerifyChain}
             disabled={isVerifying}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition-colors shadow-sm disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition-colors shadow-sm disabled:opacity-50"
           >
             <ShieldCheck className="w-4 h-4" />
             <span>{isVerifying ? 'Recomputing Hashes...' : 'Verify Hash Chain'}</span>
@@ -136,7 +136,7 @@ export const AuditLogView: React.FC = () => {
       {/* Verification Banner */}
       {verifyReport && (
         <div
-          className={`p-4 rounded-xl border flex items-center justify-between gap-4 ${
+          className={`p-4 rounded-md border flex items-center justify-between gap-4 ${
             verifyReport.valid
               ? 'bg-emerald-950/40 border-emerald-800/80 text-emerald-200'
               : 'bg-rose-950/60 border-rose-800 text-rose-200 animate-pulse'
@@ -179,7 +179,7 @@ export const AuditLogView: React.FC = () => {
       )}
 
       {/* Filters */}
-      <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-4 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-wrap items-center justify-between gap-4">
         <div className="relative flex-1 min-w-[240px]">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
           <input
@@ -187,7 +187,7 @@ export const AuditLogView: React.FC = () => {
             placeholder="Search action, actor, target, reason code..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500"
+            className="w-full bg-slate-950 border border-zinc-800 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500"
           />
         </div>
 
@@ -198,7 +198,7 @@ export const AuditLogView: React.FC = () => {
             <select
               value={outcomeFilter}
               onChange={(e) => setOutcomeFilter(e.target.value)}
-              className="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-teal-500"
+              className="bg-slate-950 border border-zinc-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
             >
               <option value="">All Outcomes</option>
               <option value="success">Success</option>
@@ -238,10 +238,10 @@ export const AuditLogView: React.FC = () => {
           }
         />
       ) : (
-        <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+        <div className="bg-zinc-900/70 border border-zinc-800 rounded-md overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-mono uppercase text-[11px]">
+              <thead className="bg-slate-950/80 border-b border-zinc-800 text-slate-400 font-mono uppercase text-[11px]">
                 <tr>
                   <th className="py-3 px-4"># Seq</th>
                   <th className="py-3 px-4">Timestamp (UTC)</th>
@@ -260,7 +260,7 @@ export const AuditLogView: React.FC = () => {
                     onClick={() => setSelectedEvent(evt)}
                     className="hover:bg-slate-800/40 transition-colors cursor-pointer group"
                   >
-                    <td className="py-3.5 px-4 font-mono font-bold text-teal-400">
+                    <td className="py-3.5 px-4 font-mono font-bold text-blue-400">
                       #{evt.sequence}
                     </td>
                     <td className="py-3.5 px-4 font-mono text-[11px] text-slate-400">
@@ -290,7 +290,7 @@ export const AuditLogView: React.FC = () => {
                         <span>{evt.hash.slice(0, 8)}...</span>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-right text-teal-400 group-hover:text-teal-300">
+                    <td className="py-3.5 px-4 text-right text-blue-400 group-hover:text-blue-300">
                       <span className="text-xs font-mono flex items-center justify-end gap-1">
                         Inspect <ArrowRight className="w-3 h-3" />
                       </span>
@@ -312,7 +312,7 @@ export const AuditLogView: React.FC = () => {
           maxWidth="xl"
         >
           <div className="space-y-4 text-xs font-mono">
-            <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-slate-950 border border-slate-800">
+            <div className="grid grid-cols-2 gap-3 p-3 rounded-lg bg-slate-950 border border-zinc-800">
               <div>
                 <span className="text-slate-500 text-[10px] block uppercase">Sequence & Event ID</span>
                 <span className="text-slate-200">#{selectedEvent.sequence}</span>
@@ -340,14 +340,14 @@ export const AuditLogView: React.FC = () => {
               <span className="text-slate-400 text-xs uppercase block mb-1">
                 Redacted Event Details (Never Logs Passwords or Secrets)
               </span>
-              <pre className="p-3 bg-slate-950 border border-slate-800 rounded-lg text-slate-300 text-[11px] overflow-x-auto select-all">
+              <pre className="p-3 bg-slate-950 border border-zinc-800 rounded-lg text-slate-300 text-[11px] overflow-x-auto select-all">
                 {JSON.stringify(selectedEvent.details, null, 2)}
               </pre>
             </div>
 
             {/* SHA-256 Hash Chain Pointers */}
-            <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
-              <span className="text-slate-400 text-[10px] uppercase block font-semibold text-teal-400">
+            <div className="p-3 rounded-lg bg-slate-950 border border-zinc-800 space-y-2">
+              <span className="text-slate-400 text-[10px] uppercase block font-semibold text-blue-400">
                 Cryptographic Hash Chain Linkage
               </span>
               <div>
@@ -358,7 +358,7 @@ export const AuditLogView: React.FC = () => {
               </div>
               <div>
                 <span className="text-slate-500 block text-[10px]">CURRENT BLOCK HASH</span>
-                <code className="text-teal-300 break-all select-all text-[10px]">
+                <code className="text-blue-300 break-all select-all text-[10px]">
                   {selectedEvent.hash}
                 </code>
               </div>
