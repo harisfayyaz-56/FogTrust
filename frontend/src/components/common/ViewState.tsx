@@ -8,11 +8,11 @@ interface LoadingStateProps {
 /** Consistent loading panel used by every Phase 2 view. */
 export const LoadingState: React.FC<LoadingStateProps> = ({ label = 'Loading…' }) => (
   <div
-    className="p-10 rounded-xl bg-slate-900/60 border border-slate-800 flex flex-col items-center justify-center gap-3 text-slate-400"
+    className="p-10 rounded-md bg-zinc-900/70 border border-zinc-800 flex flex-col items-center justify-center gap-3 text-slate-400"
     role="status"
     aria-live="polite"
   >
-    <Loader2 className="w-5 h-5 text-teal-400 animate-spin" />
+    <Loader2 className="w-5 h-5 text-blue-400 animate-spin" />
     <p className="text-xs font-mono">{label}</p>
   </div>
 );
@@ -31,7 +31,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   icon,
   action,
 }) => (
-  <div className="p-10 rounded-xl bg-slate-900/60 border border-dashed border-slate-700 flex flex-col items-center justify-center gap-3 text-center">
+  <div className="p-10 rounded-md bg-zinc-900/70 border border-dashed border-slate-700 flex flex-col items-center justify-center gap-3 text-center">
     <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-500">
       {icon || <Inbox className="w-5 h-5" />}
     </div>
@@ -56,7 +56,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
   onRetry,
 }) => (
   <div
-    className="p-8 rounded-xl bg-rose-950/30 border border-rose-900/70 flex flex-col items-center justify-center gap-3 text-center"
+    className="p-8 rounded-md bg-rose-950/30 border border-rose-900/70 flex flex-col items-center justify-center gap-3 text-center"
     role="alert"
   >
     <div className="w-10 h-10 rounded-full bg-rose-950/80 border border-rose-800 flex items-center justify-center">

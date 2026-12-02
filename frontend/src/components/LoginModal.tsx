@@ -39,10 +39,10 @@ export const LoginModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
-      <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6">
+      <div className="w-full max-w-md bg-slate-900 border border-zinc-800 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-400 mx-auto flex items-center justify-center shadow-inner">
+          <div className="w-12 h-12 rounded-md bg-blue-500/10 border border-blue-500/30 text-blue-400 mx-auto flex items-center justify-center shadow-inner">
             <Shield className="w-6 h-6" />
           </div>
           <h1 className="text-xl font-bold text-slate-100 tracking-tight">FogTrust Broker Console</h1>
@@ -71,7 +71,7 @@ export const LoginModal: React.FC = () => {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="admin1 / operator1 / viewer1"
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-100 font-mono focus:outline-none focus:border-teal-500"
+                className="w-full bg-slate-950 border border-slate-700/80 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-100 font-mono focus:outline-none focus:border-blue-500"
               />
             </div>
           </div>
@@ -86,7 +86,7 @@ export const LoginModal: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-100 font-mono focus:outline-none focus:border-teal-500"
+                className="w-full bg-slate-950 border border-slate-700/80 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-100 font-mono focus:outline-none focus:border-blue-500"
               />
             </div>
           </div>
@@ -94,7 +94,7 @@ export const LoginModal: React.FC = () => {
           <button
             type="submit"
             disabled={isLoggingIn || (retryAfter !== null && retryAfter > 0)}
-            className="w-full py-2.5 bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white rounded-lg text-xs font-semibold transition-colors shadow-sm flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white rounded-lg text-xs font-semibold transition-colors shadow-sm flex items-center justify-center gap-1.5"
           >
             <KeyRound className="w-4 h-4" />
             <span>{isLoggingIn ? 'Verifying Session...' : 'Sign In with Session'}</span>
@@ -102,7 +102,7 @@ export const LoginModal: React.FC = () => {
         </form>
 
         {/* Demo Mode Quick Buttons (For Evaluation & Demo Presentation) */}
-        <div className="pt-4 border-t border-slate-800/80 space-y-2">
+        <div className="pt-4 border-t border-zinc-800/80 space-y-2">
           <div className="flex items-center justify-between text-[11px] text-slate-400 font-mono">
             <span className="flex items-center gap-1 text-amber-400">
               <Sparkles className="w-3.5 h-3.5" />
@@ -114,21 +114,21 @@ export const LoginModal: React.FC = () => {
             <button
               type="button"
               onClick={() => switchDemoRole('admin')}
-              className="py-1.5 px-2 rounded bg-slate-950 border border-slate-800 hover:border-teal-700 hover:text-teal-300 text-slate-300 text-[11px] font-mono transition-colors"
+              className="py-1.5 px-2 rounded bg-slate-950 border border-zinc-800 hover:border-blue-700 hover:text-blue-300 text-slate-300 text-[11px] font-mono transition-colors"
             >
               admin1
             </button>
             <button
               type="button"
               onClick={() => switchDemoRole('operator')}
-              className="py-1.5 px-2 rounded bg-slate-950 border border-slate-800 hover:border-amber-700 hover:text-amber-300 text-slate-300 text-[11px] font-mono transition-colors"
+              className="py-1.5 px-2 rounded bg-slate-950 border border-zinc-800 hover:border-amber-700 hover:text-amber-300 text-slate-300 text-[11px] font-mono transition-colors"
             >
               operator1
             </button>
             <button
               type="button"
               onClick={() => switchDemoRole('viewer')}
-              className="py-1.5 px-2 rounded bg-slate-950 border border-slate-800 hover:border-sky-700 hover:text-sky-300 text-slate-300 text-[11px] font-mono transition-colors"
+              className="py-1.5 px-2 rounded bg-slate-950 border border-zinc-800 hover:border-sky-700 hover:text-sky-300 text-slate-300 text-[11px] font-mono transition-colors"
             >
               viewer1
             </button>

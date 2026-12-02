@@ -31,7 +31,7 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="h-16 border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40 px-6 flex items-center justify-between">
+    <header className="h-14 border-b border-zinc-800 bg-zinc-950 sticky top-0 z-40 px-5 flex items-center justify-between">
       {/* Brand & System Health */}
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-2.5">
@@ -62,27 +62,9 @@ export const Navbar: React.FC = () => {
 
       {/* Center / Right controls */}
       <div className="flex items-center gap-4">
-        {/* Demo Mode Toggle */}
-        <button
-          onClick={() => setDemoMode(!isDemoMode)}
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs font-medium transition-all ${
-            isDemoMode
-              ? 'bg-amber-950/40 border-amber-600/50 text-amber-300'
-              : 'bg-slate-800/50 border-slate-700 text-slate-400 hover:text-slate-200 hover:bg-slate-800'
-          }`}
-          title="Toggle between Live Server API and Offline Demo Simulation"
-        >
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-amber-400">Demo</span>
-          {isDemoMode ? (
-            <ToggleRight className="w-4 h-4 text-amber-400" />
-          ) : (
-            <ToggleLeft className="w-4 h-4 text-slate-500" />
-          )}
-        </button>
-
         {/* Demo Role Switcher Quick Pill (Visible only in demo mode) */}
         {isDemoMode && (
-          <div className="hidden lg:flex items-center gap-1 p-0.5 bg-slate-950 rounded-lg border border-slate-800 text-xs">
+          <div className="hidden lg:flex items-center gap-1 p-0.5 bg-slate-950 rounded-lg border border-zinc-800 text-xs">
             <span className="px-2 text-[10px] text-slate-400 uppercase font-mono">Demo Role:</span>
             {(['admin', 'operator', 'viewer'] as const).map((r) => (
               <button
@@ -90,7 +72,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => switchDemoRole(r)}
                 className={`px-2 py-0.5 rounded text-[11px] font-mono transition-colors ${
                   role === r
-                    ? 'bg-teal-500/20 text-teal-300 font-semibold'
+                    ? 'bg-blue-500/20 text-blue-300 font-semibold'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -103,7 +85,7 @@ export const Navbar: React.FC = () => {
         {/* Session Inactivity Countdown */}
         {currentUser && (
           <div
-            className="flex items-center gap-1.5 text-xs text-slate-400 bg-slate-800/50 px-2.5 py-1 rounded-md border border-slate-800"
+            className="flex items-center gap-1.5 text-xs text-slate-400 bg-slate-800/50 px-2.5 py-1 rounded-md border border-zinc-800"
             title="Idle session timeout (expires after 30m inactivity)"
           >
             <Clock className="w-3.5 h-3.5 text-slate-400" />
@@ -113,7 +95,7 @@ export const Navbar: React.FC = () => {
 
         {/* Current User & Role Pill */}
         {currentUser && (
-          <div className="flex items-center gap-2 pl-2 border-l border-slate-800">
+          <div className="flex items-center gap-2 pl-2 border-l border-zinc-800">
             <div className="text-right">
               <div className="text-xs font-medium text-slate-200">{currentUser.username}</div>
               <div className="text-[10px] text-slate-400 flex items-center justify-end gap-1">

@@ -142,11 +142,11 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab }) => {
-  const { role, hasPermission } = useAuth();
+  const { role, hasPermission, isDemoMode, setDemoMode } = useAuth();
   const visibleItems = NAV_ITEMS.filter((item) => isTabAllowed(item.id, role, hasPermission));
 
   return (
-    <aside className="w-56 border-r border-slate-800 bg-slate-900/60 flex flex-col justify-between p-3 shrink-0">
+    <aside className="w-56 border-r border-zinc-800 bg-zinc-950 flex flex-col justify-between p-3 shrink-0">
       <div className="space-y-0.5">
         <div className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500 font-mono">
           Navigation
@@ -175,8 +175,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onSelectTab }) => 
         })}
       </div>
 
-      <div className="p-2.5 text-[10px] text-slate-500 border-t border-slate-800 font-mono">
-        v0.1.0 • broker-ui
+      <div className="p-2.5 text-[10px] text-slate-500 border-t border-zinc-800 font-mono flex items-center justify-between">
+        <span>v0.1.0 • broker-ui</span>
+        <button
+          onClick={() => setDemoMode(!isDemoMode)}
+          className={`px-1.5 py-0.5 rounded border text-[10px] transition-colors ${
+            isDemoMode
+              ? 'border-amber-600/50 bg-amber-950/40 text-amber-400'
+              : 'border-zinc-800 text-slate-500 hover:text-slate-300'
+          }`}
+          title="Toggle offline demo data"
+        >
+          {isDemoMode ? 'DEMO ON' : 'demo'}
+        </button>
       </div>
     </aside>
   );
